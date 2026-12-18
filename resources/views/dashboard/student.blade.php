@@ -27,6 +27,10 @@
                 </div>
             </div>
         @endforeach
+         <h2 class="text-2xl font-bold mb-5">Printing Exam Results</h2>
+    @endif
+    @if ($results->isNotEmpty())
+    <a href="{{route('student.results.pdf')}}" target="_blank">Download Results</a>
     @endif
 </div>
 @endsection

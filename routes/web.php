@@ -10,6 +10,7 @@ use App\Http\Controllers\YouTubeController;
 use App\Http\Controllers\ResultController;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use App\Http\Controllers\StudentResultController;
 
 
 Route::view('/', 'welcome')->name('home');
@@ -49,6 +50,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     
+    Route::get('/student/results/pdf', [StudentResultController::class, 'download'])->name('student.results.pdf');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
